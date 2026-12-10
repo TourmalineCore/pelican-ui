@@ -45,11 +45,19 @@ export default defineConfig({
       testMatch: /cms-integration\.teardown\.ts/,
     },
     {
-      name: `e2e tests`,
+      testDir: `./playwright-tests/e2e/cms-integration`,
+      name: `cms integration e2e tests`,
       use: {
         ...devices[`Desktop Chrome`],
       },
       dependencies: [`setup`],
+    },
+    {
+      testIgnore: [`**/cms-integration/**`],
+      name: `e2e tests`,
+      use: {
+        ...devices[`Desktop Chrome`],
+      },
     },
   ],
 });
