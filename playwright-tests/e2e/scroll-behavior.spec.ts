@@ -6,9 +6,13 @@ import {
   test,
 } from "../custom-test";
 
-test.describe(`Scroll to top after switching between pages`, scrollToTop);
+// Regression tests
+test.describe(`Scroll behavior`, () => {
+  test.describe(`Navigation`, resetsScrollOnNavigation);
+  test.describe(`Mobile menu`, keepsScrollPositionWhenMobileMenuToggles);
+});
 
-async function scrollToTop() {
+async function resetsScrollOnNavigation() {
   test(`
     GIVEN main page
     WHEN user scrolls to footer
@@ -65,6 +69,56 @@ async function scrollToTop() {
       page,
     }))
       .toBe(0);
+  });
+}
+
+async function keepsScrollPositionWhenMobileMenuToggles() {
+  test(`
+    GIVEN main page on mobile viewport
+    WHEN user scrolls to middle of page
+    AND opens mobile menu
+    AND closes mobile menu
+    SHOULD keep scroll position unchanged
+  `, async ({
+    goto,
+    page,
+    setViewportSize,
+  }) => {
+    setViewportSize({
+      width: Breakpoint.MOBILE,
+    });
+
+    await goto(AppRoute.HOME);
+
+    await page.evaluate(() => window.scrollTo(0, Math.floor(document.body.scrollHeight / 2)));
+
+    const scrollYBeforeOpen = await getScrollY({
+      page,
+    });
+
+    expect(scrollYBeforeOpen)
+      .toBeGreaterThan(0);
+
+    await page
+      .getByTestId(`header-popup-button`)
+      .click();
+
+    await expect(page.getByTestId(`header-popup`))
+      .toBeVisible();
+
+    expect(await getScrollY({
+      page,
+    }))
+      .toBe(scrollYBeforeOpen);
+
+    await page
+      .getByTestId(`header-popup-button`)
+      .click();
+
+    expect(await getScrollY({
+      page,
+    }))
+      .toBe(scrollYBeforeOpen);
   });
 }
 
