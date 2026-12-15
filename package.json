@@ -14,7 +14,9 @@
     "dev": "next dev",
     "dev:static": "cross-env APP_ENV=static next dev",
     "build": "next build",
+    "prebuild": "npm run copy-amir-map-assets",
     "postbuild": "npx next-sitemap",
+    "copy-amir-map-assets": "node scripts/copy-amir-map-assets.ts",
     "start": "next start",
     "lint": "npm run lint:ts && npm run lint:scss",
     "lint:fix": "npm run lint:ts:fix && npm run lint:scss:fix",
@@ -33,6 +35,7 @@
     "jest:run": "jest"
   },
   "dependencies": {
+    "@tourmalinecore/amir-map": "^1.0.0-f3616187810d213227528251e985e8f6f6b4b5ec",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.13",
     "dotenv": "^17.2.2",
