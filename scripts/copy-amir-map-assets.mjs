@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import path from "path";
 import fs from "fs";
 
@@ -32,6 +31,7 @@ for (const {
       recursive: true,
     });
   } else {
+    // eslint-disable-next-line no-console
     console.warn(`The package with the map has not been found. ${src}`);
   }
 }
