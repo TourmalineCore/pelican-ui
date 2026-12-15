@@ -16,7 +16,7 @@
     "build": "next build",
     "prebuild": "npm run copy-amir-map-assets",
     "postbuild": "npx next-sitemap",
-    "copy-amir-map-assets": "node scripts/copy-amir-map-assets.ts",
+    "copy-amir-map-assets": "node scripts/copy-amir-map-assets.mjs",
     "start": "next start",
     "lint": "npm run lint:ts && npm run lint:scss",
     "lint:fix": "npm run lint:ts:fix && npm run lint:scss:fix",
