@@ -12,7 +12,7 @@ export const getServerSideProps: GetServerSideProps = async (context: GetServerS
     secret,
   } = context.query;
 
-  const expectedSecret = process.env.MAP_SECRET;
+  const expectedSecret = process.env.AMIR_MAP_SECRET;
 
   if (secret !== expectedSecret) {
     return {
