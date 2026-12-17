@@ -1,4 +1,5 @@
 import "maplibre-gl/dist/maplibre-gl.css";
+import "@tourmalinecore/amir-map/styles.css";
 
 import { AmirMap } from "@tourmalinecore/amir-map";
 import { GetServerSideProps, GetServerSidePropsContext } from "next";
