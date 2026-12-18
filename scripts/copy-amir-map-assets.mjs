@@ -11,6 +11,10 @@ const assetsToCopy = [
     dest: `public/amir-map/data`,
   },
   {
+    src: `node_modules/@tourmalinecore/amir-map/dist/assets/tiles`,
+    dest: `public/amir-map/tiles`,
+  },
+  {
     src: `node_modules/@tourmalinecore/amir-map/dist/assets/maplibre`,
     dest: `public/amir-map/maplibre`,
   },
