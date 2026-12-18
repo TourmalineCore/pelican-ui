@@ -35,7 +35,7 @@
     "jest:run": "jest"
   },
   "dependencies": {
-    "@tourmalinecore/amir-map": "^1.3.0-08032d0fd26adb7c010cc1302f426083b1dcb3b3",
+    "@tourmalinecore/amir-map": "^1.4.0-f4b26f65cad5d41503772b0549ee6bde3d5297d3",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.13",
     "dotenv": "^17.2.2",
