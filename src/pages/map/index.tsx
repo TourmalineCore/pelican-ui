@@ -6,22 +6,46 @@ import { GetServerSideProps, GetServerSidePropsContext } from "next";
 import { useState } from "react";
 import { LoaderContent } from "@/src/components/globals/Loader/components/LoaderContent";
 
-export default function MapPage() {
+export default function AmirMapPage({
+  imagesCdnUrl,
+  tilesCdnUrl,
+  dataCdnUrl,
+}: {
+  imagesCdnUrl: string;
+  tilesCdnUrl: string;
+  dataCdnUrl: string;
+}) {
   const [loaded, setLoaded] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   return (
     <>
       <div
+        className="amir-map"
         style={{
           visibility: loaded ? `visible` : `hidden`,
           opacity: loaded ? 1 : 0,
           transition: `opacity 0.3s`,
         }}
       >
-        <AmirMap onLoaded={setLoaded} />
+        <AmirMap
+          imagesCdnUrl={imagesCdnUrl}
+          tilesCdnUrl={tilesCdnUrl}
+          dataCdnUrl={dataCdnUrl}
+          onLoaded={setLoaded}
+          onProgress={setProgress}
+        />
       </div>
       {!loaded && (
-        <LoaderContent />
+        <>
+          <LoaderContent />
+          <div
+            className="amir-map__progress"
+          >
+            {progress}
+            %
+          </div>
+        </>
       )}
     </>
   );
@@ -32,17 +56,26 @@ export const getServerSideProps: GetServerSideProps = async (context: GetServerS
     secret,
   } = context.query;
 
-  const expectedSecret = process.env.AMIR_MAP_SECRET;
-
-  if (secret !== expectedSecret) {
+  if (secret !== process.env.AMIR_MAP_SECRET) {
     return {
       notFound: true,
     };
   }
 
+  const {
+    CDN_ENABLED,
+    CDN_DOMAIN,
+  } = process.env;
+
+  const host = CDN_ENABLED === `true` && CDN_DOMAIN ? `https://${CDN_DOMAIN}` : ``;
+
   return {
-    props: {},
+    props: {
+      imagesCdnUrl: `${host}/_v/${process.env.AMIR_MAP_IMAGES_HASH}`,
+      tilesCdnUrl: `${host}/_v/${process.env.AMIR_MAP_TILES_HASH}`,
+      dataCdnUrl: `${host}/_v/${process.env.AMIR_MAP_DATA_HASH}`,
+    },
   };
 };
 
-MapPage.getLayout = (page: React.ReactNode) => page;
+AmirMapPage.getLayout = (page: React.ReactNode) => page;

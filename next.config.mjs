@@ -1,8 +1,41 @@
 /** @type {import('next').NextConfig} */
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
+import { join } from "node:path";
+
+function hashDir(dir) {
+  if (!existsSync(dir)) {
+    console.warn(`[amir-map] folder not found: ${dir}`);
+    return "missing";
+  }
+
+  const hash = createHash("sha256");
+
+  for (const name of readdirSync(dir, { recursive: true }).sort()) {
+    const path = join(dir, name);
+    if (statSync(path).isFile()) {
+      hash.update(name).update(readFileSync(path));
+    }
+  }
+
+  return hash.digest("hex").slice(0, 10);
+}
+
+const amirMapHash = (folder) =>
+  hashDir(join(process.cwd(), "public/amir-map", folder));
 
 const nextConfig = {
   devIndicators: false,
 
+  async rewrites() {
+    return [
+      { 
+        source: "/_v/:hash/amir-map/:path*",
+        destination: "/amir-map/:path*"
+      },
+    ];
+  },
+  
   // https://nextjs.org/docs/pages/api-reference/config/next-config-js/headers
   async headers() {
     return [
@@ -15,6 +48,28 @@ const nextConfig = {
             value: "public, max-age=31536000, immutable"
           }
         ]
+      },
+
+      {
+        source: "/amir-map/:path*",
+        headers: [{
+          key: "Cache-Control",
+          value: "public, no-cache"
+        }],
+      },
+      {
+        source: "/amir-map/maplibre/:path*",
+        headers: [{
+          key: "Cache-Control",
+          value: "public, max-age=604800"
+        }],
+      },  
+      {
+        source: "/_v/:hash/amir-map/:path*",
+        headers: [{
+          key: "Cache-Control",
+          value: "public, max-age=604800, immutable" 
+        }],
       },
 
       {
@@ -136,6 +191,9 @@ const nextConfig = {
 
   env: {
     APP_ENV: process.env.APP_ENV,
+    AMIR_MAP_IMAGES_HASH: amirMapHash("images"),
+    AMIR_MAP_TILES_HASH: amirMapHash("tiles"),
+    AMIR_MAP_DATA_HASH: amirMapHash("data"),
   },
 
   ...(process.env.CDN_ENABLED === 'true' && process.env.CDN_DOMAIN && {
