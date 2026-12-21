@@ -62,17 +62,6 @@ export const getServerSideProps: GetServerSideProps = async (context: GetServerS
     };
   }
 
-  // eslint-disable-next-line no-console
-  console.log(`CDN_ENABLED`, process.env.CDN_ENABLED);
-  // eslint-disable-next-line no-console
-  console.log(`CDN_DOMAIN`, process.env.CDN_DOMAIN);
-  // eslint-disable-next-line no-console
-  console.log(`AMIR_MAP_IMAGES_HASH`, process.env.AMIR_MAP_IMAGES_HASH);
-  // eslint-disable-next-line no-console
-  console.log(`AMIR_MAP_TILES_HASH`, process.env.AMIR_MAP_TILES_HASH);
-  // eslint-disable-next-line no-console
-  console.log(`AMIR_MAP_DATA_HASH`, process.env.AMIR_MAP_DATA_HASH);
-
   const host = process.env.CDN_ENABLED === `true` && process.env.CDN_DOMAIN ? `https://${process.env.CDN_DOMAIN}` : ``;
 
   return {
