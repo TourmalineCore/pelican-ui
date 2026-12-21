@@ -62,23 +62,18 @@ export const getServerSideProps: GetServerSideProps = async (context: GetServerS
     };
   }
 
-  const {
-    CDN_ENABLED,
-    CDN_DOMAIN,
-  } = process.env;
-
-  const host = CDN_ENABLED === `true` && CDN_DOMAIN ? `https://${CDN_DOMAIN}` : ``;
-
   // eslint-disable-next-line no-console
-  console.log(`CDN_ENABLED`, CDN_ENABLED);
+  console.log(`CDN_ENABLED`, process.env.CDN_ENABLED);
   // eslint-disable-next-line no-console
-  console.log(`CDN_DOMAIN`, CDN_DOMAIN);
+  console.log(`CDN_DOMAIN`, process.env.CDN_DOMAIN);
   // eslint-disable-next-line no-console
   console.log(`AMIR_MAP_IMAGES_HASH`, process.env.AMIR_MAP_IMAGES_HASH);
   // eslint-disable-next-line no-console
   console.log(`AMIR_MAP_TILES_HASH`, process.env.AMIR_MAP_TILES_HASH);
   // eslint-disable-next-line no-console
   console.log(`AMIR_MAP_DATA_HASH`, process.env.AMIR_MAP_DATA_HASH);
+  
+  const host = process.env.CDN_ENABLED === `true` && process.env.CDN_DOMAIN ? `https://${process.env.CDN_DOMAIN}` : ``;
 
   return {
     props: {
