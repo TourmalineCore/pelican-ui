@@ -69,6 +69,17 @@ export const getServerSideProps: GetServerSideProps = async (context: GetServerS
 
   const host = CDN_ENABLED === `true` && CDN_DOMAIN ? `https://${CDN_DOMAIN}` : ``;
 
+  // eslint-disable-next-line no-console
+  console.log('CDN_ENABLED', CDN_ENABLED)
+  // eslint-disable-next-line no-console
+  console.log('CDN_DOMAIN', CDN_DOMAIN)
+  // eslint-disable-next-line no-console
+  console.log('AMIR_MAP_IMAGES_HASH', process.env.AMIR_MAP_IMAGES_HASH)
+  // eslint-disable-next-line no-console
+  console.log('AMIR_MAP_TILES_HASH', process.env.AMIR_MAP_TILES_HASH)
+  // eslint-disable-next-line no-console
+  console.log('AMIR_MAP_DATA_HASH', process.env.AMIR_MAP_DATA_HASH)
+
   return {
     props: {
       imagesCdnUrl: `${host}/_v/${process.env.AMIR_MAP_IMAGES_HASH}`,
