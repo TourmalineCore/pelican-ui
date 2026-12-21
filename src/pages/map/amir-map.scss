@@ -1,0 +1,13 @@
+.amir-map {
+  &__progress {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 80px;
+    z-index: 1000;
+    font-family: sans-serif;
+    font-size: 18px;
+    text-align: center;
+    color: #d993ba;
+  }
+}

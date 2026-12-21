@@ -6,22 +6,35 @@ import { GetServerSideProps, GetServerSidePropsContext } from "next";
 import { useState } from "react";
 import { LoaderContent } from "@/src/components/globals/Loader/components/LoaderContent";
 
-export default function MapPage() {
+export default function AmirMapPage() {
   const [loaded, setLoaded] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   return (
     <>
       <div
+        className="amir-map"
         style={{
           visibility: loaded ? `visible` : `hidden`,
           opacity: loaded ? 1 : 0,
           transition: `opacity 0.3s`,
         }}
       >
-        <AmirMap onLoaded={setLoaded} />
+        <AmirMap
+          onLoaded={setLoaded}
+          onProgress={setProgress}
+        />
       </div>
       {!loaded && (
-        <LoaderContent />
+        <>
+          <LoaderContent />
+          <div
+            className="amir-map__progress"
+          >
+            {progress}
+            %
+          </div>
+        </>
       )}
     </>
   );
@@ -45,4 +58,4 @@ export const getServerSideProps: GetServerSideProps = async (context: GetServerS
   };
 };
 
-MapPage.getLayout = (page: React.ReactNode) => page;
+AmirMapPage.getLayout = (page: React.ReactNode) => page;
