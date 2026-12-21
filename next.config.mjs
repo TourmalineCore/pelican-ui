@@ -191,6 +191,8 @@ const nextConfig = {
 
   env: {
     APP_ENV: process.env.APP_ENV,
+    CDN_DOMAIN: process.env.CDN_DOMAIN,
+    CDN_ENABLED: process.env.CDN_ENABLED,
     AMIR_MAP_IMAGES_HASH: amirMapHash("images"),
     AMIR_MAP_TILES_HASH: amirMapHash("tiles"),
     AMIR_MAP_DATA_HASH: amirMapHash("data"),
