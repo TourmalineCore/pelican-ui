@@ -11,8 +11,8 @@
     "Android >= 67"
   ],
   "scripts": {
-    "dev": "npm run copy-amir-map-assets && next dev",
-    "dev:static": "npm run copy-amir-map-assets && cross-env APP_ENV=static next dev",
+    "dev": "next dev",
+    "dev:static": "cross-env APP_ENV=static next dev",
     "build": "next build",
     "prebuild": "npm run copy-amir-map-assets",
     "postbuild": "npx next-sitemap",

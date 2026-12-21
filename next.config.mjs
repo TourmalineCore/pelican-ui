@@ -1,9 +1,14 @@
 /** @type {import('next').NextConfig} */
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 function hashDir(dir) {
+  if (!existsSync(dir)) {
+    console.warn(`[amir-map] folder not found: ${dir}`);
+    return "missing";
+  }
+
   const hash = createHash("sha256");
 
   for (const name of readdirSync(dir, { recursive: true }).sort()) {
