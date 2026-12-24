@@ -17,6 +17,10 @@ const assetsToCopy = [
   {
     src: `node_modules/@tourmalinecore/amir-map/dist/assets/maplibre`,
     dest: `public/amir-map/maplibre`,
+  }, 
+  {
+    src: `node_modules/@tourmalinecore/amir-map/dist/assets/fonts`,
+    dest: `public/amir-map/fonts`,
   },
 ];
 
