@@ -63,7 +63,14 @@ const nextConfig = {
           key: "Cache-Control",
           value: "public, max-age=604800"
         }],
-      },  
+      }, 
+       {
+        source: "/amir-map/fonts/:path*",
+        headers: [{
+          key: "Cache-Control",
+          value: "public, max-age=604800"
+        }],
+      }, 
       {
         source: "/_v/:hash/amir-map/:path*",
         headers: [{
