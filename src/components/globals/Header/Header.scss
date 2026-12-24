@@ -34,6 +34,10 @@
     @include desktop {
       margin-right: 30px;
     }
+
+    @include desktop-xl {
+      margin-right: 24px;
+    }
   }
 
   &__ticket-button {
