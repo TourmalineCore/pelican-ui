@@ -67,7 +67,7 @@ async function navigationTest({
     page,
   })
     .getByTestId(`header-navigation-link`)
-    .last();
+    .nth(-2);
 
   await expect(mapLink)
     .toHaveText(`Интерактивная карта`);
