@@ -39,4 +39,9 @@ export const MOCK_NAVIGATION_LINKS: GlobalComponentProps['navigationLinks'] = [
     name: `Другое`,
     link: AppRoute.OTHER,
   },
+  {
+    id: 8,
+    name: `Интерактивная карта`,
+    link: AppRoute.MAP,
+  },
 ];

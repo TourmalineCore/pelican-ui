@@ -1,4 +1,6 @@
+import { AppRoute } from "@/src/common/enum";
 import { GlobalComponentProps } from "@/src/common/types";
+import clsx from "clsx";
 import Link from "next/link";
 import { useRouter } from "next/router";
 
@@ -27,7 +29,9 @@ export function HeaderNavigation({
           >
             <Link
               href={link}
-              className="header-navigation__link"
+              className={clsx(`header-navigation__link`, {
+                'header-navigation__link--map': link === AppRoute.MAP,
+              })}
               onClick={(e) => {
                 if (router.pathname === link) {
                   e.preventDefault();

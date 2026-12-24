@@ -25,7 +25,7 @@ const expectedDesktopHeaderFocusOrder = [
   `skip-link`,
   `header-logo`,
   ...generateTestIdDuplicates({
-    count: 5,
+    count: 6,
     string: `header-navigation-link`,
   }),
   `header-tel-link`,
@@ -251,7 +251,7 @@ async function mobileMenuOpenTest({
   const expectedFocusOrder = [
     `header-popup-ticket-button`,
     ...generateTestIdDuplicates({
-      count: 5,
+      count: 6,
       string: `header-navigation-link`,
     }),
     `header-popup-phone`,

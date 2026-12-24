@@ -63,6 +63,18 @@ async function navigationTest({
   page: Page;
   goto: CustomTestFixtures['goto'];
 }) {
+  const mapLink = getHeaderPopupByTestId({
+    page,
+  })
+    .getByTestId(`header-navigation-link`)
+    .last();
+
+  await expect(mapLink)
+    .toHaveText(`Интерактивная карта`);
+
+  await expect(mapLink)
+    .toHaveAttribute(`href`, AppRoute.MAP);
+
   await goto(AppRoute.NEWS);
 
   await page.locator(`.header-logo`)
