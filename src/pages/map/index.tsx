@@ -25,7 +25,7 @@ const MAP_PAGE_KEYWORDS = [
 ].join(`, `);
 
 const MAP_PAGE_PREVIEW_IMAGE = {
-  src: `${process.env.FRONTEND_URL}/images/map/map-preview.png`,
+  src: `${process.env.FRONTEND_URL}/images/map/map-preview.jpg`,
 };
 
 export default function AmirMapPage({
