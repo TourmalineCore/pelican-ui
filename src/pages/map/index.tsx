@@ -2,9 +2,16 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "@tourmalinecore/amir-map/styles.css";
 
 import { AmirMap } from "@tourmalinecore/amir-map";
-import { GetServerSideProps, GetServerSidePropsContext } from "next";
+import { GetServerSideProps } from "next";
 import { useState } from "react";
 import { LoaderContent } from "@/src/components/globals/Loader/components/LoaderContent";
+import { SeoHead } from "@/src/components/globals/SeoHead/SeoHead";
+import {
+  MAP_PAGE_TITLE,
+  MAP_PAGE_DESCRIPTION,
+  MAP_PAGE_KEYWORDS,
+  MAP_PAGE_PREVIEW_IMAGE,
+} from "@/src/common/constants";
 
 export default function AmirMapPage({
   imagesCdnUrl,
@@ -19,7 +26,14 @@ export default function AmirMapPage({
   const [progress, setProgress] = useState(0);
 
   return (
-    <>
+    <main>
+      <SeoHead
+        metaTitle={MAP_PAGE_TITLE}
+        metaDescription={MAP_PAGE_DESCRIPTION}
+        metaKeywords={MAP_PAGE_KEYWORDS}
+        image={MAP_PAGE_PREVIEW_IMAGE}
+      />
+      <h1 className="amir-map__title">{MAP_PAGE_TITLE}</h1>
       <div
         className="amir-map"
         style={{
@@ -47,21 +61,11 @@ export default function AmirMapPage({
           </div>
         </>
       )}
-    </>
+    </main>
   );
 }
 
-export const getServerSideProps: GetServerSideProps = async (context: GetServerSidePropsContext) => {
-  const {
-    secret,
-  } = context.query;
-
-  if (secret !== process.env.AMIR_MAP_SECRET) {
-    return {
-      notFound: true,
-    };
-  }
-
+export const getServerSideProps: GetServerSideProps = async () => {
   const host = process.env.CDN_ENABLED === `true` && process.env.CDN_DOMAIN ? `https://${process.env.CDN_DOMAIN}` : ``;
 
   return {

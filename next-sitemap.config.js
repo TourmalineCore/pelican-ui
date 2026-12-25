@@ -3,12 +3,15 @@ module.exports = {
   siteUrl: `https://chelzoo.ru`,
   generateRobotsTxt: true,
   generateIndexSitemap: false,
-  exclude: [`*`, `/map`],
+  exclude: [`*`],
+  additionalPaths: async () => process.env.ENABLE_SEO_INDEXING === `true` ? [{
+    loc: `/map`,
+  }] : [],
   robotsTxtOptions: {
     policies: [
       process.env.ENABLE_SEO_INDEXING === `true` ? {
         userAgent: `*`,
-        disallow: [`/components`, `/map`],
+        disallow: [`/components`],
       } : {
         userAgent: `*`,
         disallow: `/`,

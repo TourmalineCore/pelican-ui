@@ -446,6 +446,11 @@ export type Seo = {
   metaTitle: string;
   metaDescription?: string;
   metaKeywords?: string;
+  image?: {
+    src: string;
+    width?: number;
+    height?: number;
+  };
 };
 
 type BlockPosition = {
