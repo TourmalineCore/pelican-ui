@@ -198,7 +198,7 @@ const nextConfig = {
 
   env: {
     APP_ENV: process.env.APP_ENV,
-    FRONTEND_URL: process.env.FRONTEND_URL || process.env.CORS_ORIGIN,
+    FRONTEND_URL: process.env.FRONTEND_URL,
     CDN_DOMAIN: process.env.CDN_DOMAIN,
     CDN_ENABLED: process.env.CDN_ENABLED,
     AMIR_MAP_IMAGES_HASH: amirMapHash("images"),
