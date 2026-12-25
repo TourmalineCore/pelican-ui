@@ -3,11 +3,11 @@
     @include desktop {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 20px;
     }
 
     @include desktop-xl {
-      gap: 40px;
+      gap: 24px;
     }
   }
 
@@ -47,6 +47,13 @@
 
     @include desktop-xl {
       font-size: 26px;
+    }
+
+    &--map {
+      width: fit-content;
+      background: $color-tc-gradient;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
   }
 }

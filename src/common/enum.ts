@@ -1,5 +1,6 @@
 export enum AppRoute {
   HOME = `/`,
+  MAP = `/map`,
   NEWS = `/news`,
   DOCUMENTS = `/documents`,
   CONTACT_ZOO = `/contact-zoo`,

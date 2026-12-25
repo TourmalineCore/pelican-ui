@@ -145,6 +145,8 @@ jobs:
       run: du -hs ~/.cache/ms-playwright/*
 
     - name: Run Playwright Tests
+      env:
+        FRONTEND_URL: http://localhost:3000
       run: |
         npm run dev:static &
         npx --yes wait-on http://localhost:3000 & 
