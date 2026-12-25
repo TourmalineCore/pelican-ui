@@ -24,18 +24,16 @@ const MAP_PAGE_KEYWORDS = [
   `доступная среда в Челябинском зоопарке`,
 ].join(`, `);
 
-const MAP_PAGE_PREVIEW_IMAGE = {
-  src: `${process.env.FRONTEND_URL}/images/map/map-preview.jpg`,
-};
-
 export default function AmirMapPage({
   imagesCdnUrl,
   tilesCdnUrl,
   dataCdnUrl,
+  frontendUrl,
 }: {
   imagesCdnUrl: string;
   tilesCdnUrl: string;
   dataCdnUrl: string;
+  frontendUrl: string;
 }) {
   const [loaded, setLoaded] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -46,7 +44,9 @@ export default function AmirMapPage({
         metaTitle={MAP_PAGE_TITLE}
         metaDescription={MAP_PAGE_DESCRIPTION}
         metaKeywords={MAP_PAGE_KEYWORDS}
-        image={MAP_PAGE_PREVIEW_IMAGE}
+        image={{
+          src: `${frontendUrl}/images/map/map-preview-v1.jpg`,
+        }}
       />
       <h1 className="amir-map__title">{MAP_PAGE_TITLE}</h1>
       <div
@@ -89,6 +89,7 @@ export const getServerSideProps: GetServerSideProps = async () => {
       imagesCdnUrl: `${host}/_v/${process.env.AMIR_MAP_IMAGES_HASH}`,
       tilesCdnUrl: `${host}/_v/${process.env.AMIR_MAP_TILES_HASH}`,
       dataCdnUrl: `${host}/_v/${process.env.AMIR_MAP_DATA_HASH}`,
+      frontendUrl: process.env.FRONTEND_URL,
     },
   };
 };
