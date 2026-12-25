@@ -6,8 +6,9 @@ export function SeoHead({
   metaTitle,
   metaDescription,
   metaKeywords,
+  image,
   children,
-}: Seo & PropsWithChildren) {
+}: PropsWithChildren<Seo>) {
   return (
     <Head>
       <title>{metaTitle}</title>
@@ -22,6 +23,24 @@ export function SeoHead({
           name="keywords"
           content={metaKeywords}
         />
+      )}
+      <meta
+        property="og:title"
+        content={metaTitle}
+      />
+      {metaDescription && (
+        <meta
+          property="og:description"
+          content={metaDescription}
+        />
+      )}
+      {image && (
+        <>
+          <meta
+            property="og:image"
+            content={image.src}
+          />
+        </>
       )}
       {children}
     </Head>
