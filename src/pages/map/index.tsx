@@ -5,6 +5,7 @@ import { AmirMap } from "@tourmalinecore/amir-map";
 import { GetServerSideProps, GetServerSidePropsContext } from "next";
 import { useState } from "react";
 import { LoaderContent } from "@/src/components/globals/Loader/components/LoaderContent";
+import { AppRoute } from "@/src/common/enum";
 
 export default function AmirMapPage({
   imagesCdnUrl,
@@ -34,6 +35,7 @@ export default function AmirMapPage({
           dataCdnUrl={dataCdnUrl}
           onLoaded={setLoaded}
           onProgress={setProgress}
+          onClose={() => window.location.href = AppRoute.HOME}
         />
       </div>
       {!loaded && (
