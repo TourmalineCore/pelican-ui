@@ -35,12 +35,10 @@ export function SeoHead({
         />
       )}
       {image && (
-        <>
-          <meta
-            property="og:image"
-            content={image.src}
-          />
-        </>
+        <meta
+          property="og:image"
+          content={image.src}
+        />
       )}
       {children}
     </Head>
