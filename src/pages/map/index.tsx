@@ -6,6 +6,7 @@ import { GetServerSideProps } from "next";
 import { useState } from "react";
 import { LoaderContent } from "@/src/components/globals/Loader/components/LoaderContent";
 import { SeoHead } from "@/src/components/globals/SeoHead/SeoHead";
+import { AppRoute } from "@/src/common/enum";
 
 const MAP_PAGE_TITLE = `Интерактивная карта Челябинского зоопарка`;
 const MAP_PAGE_DESCRIPTION = `Найдите любимых животных, павильоны, кафе и зоны отдыха на карте Челябинского зоопарка. Спланируйте прогулку с учётом доступности территории.`;
@@ -62,6 +63,7 @@ export default function AmirMapPage({
           dataCdnUrl={dataCdnUrl}
           onLoaded={setLoaded}
           onProgress={setProgress}
+          onClose={() => window.location.href = AppRoute.HOME}
         />
       </div>
       {!loaded && (
