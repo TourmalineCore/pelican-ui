@@ -1,11 +1,23 @@
 import { expect, test } from '@playwright/test';
-import {
-  MAP_PAGE_DESCRIPTION,
-  MAP_PAGE_KEYWORDS,
-  MAP_PAGE_PREVIEW_IMAGE,
-  MAP_PAGE_TITLE,
-} from '@/src/common/constants';
 import { AppRoute } from '@/src/common/enum';
+
+const MAP_PAGE_TITLE = `Интерактивная карта Челябинского зоопарка`;
+const MAP_PAGE_DESCRIPTION = `Найдите любимых животных, павильоны, кафе и зоны отдыха на карте Челябинского зоопарка. Спланируйте прогулку с учётом доступности территории.`;
+const MAP_PAGE_KEYWORDS = [
+  `карта Челябинского зоопарка`,
+  `интерактивная карта Челябинского зоопарка`,
+  `схема Челябинского зоопарка`,
+  `план Челябинского зоопарка`,
+  `карта Челябинского зоопарка с животными`,
+  `расположение животных`,
+  `расположение вольеров`,
+  `павильоны Челябинского зоопарка`,
+  `навигация по Челябинскому зоопарку`,
+  `территория Челябинского зоопарка`,
+  `доступная среда в Челябинском зоопарке`,
+].join(`, `);
+
+const MAP_PAGE_PREVIEW_IMAGE = `${process.env.FRONTEND_URL}/images/map/map-preview.png`;
 
 test(`MapPageSeoTest`, async ({
   page,
@@ -33,5 +45,5 @@ test(`MapPageSeoTest`, async ({
     .toHaveAttribute(`content`, MAP_PAGE_DESCRIPTION);
 
   await expect(page.locator(`meta[property="og:image"]`))
-    .toHaveAttribute(`content`, MAP_PAGE_PREVIEW_IMAGE.src);
+    .toHaveAttribute(`content`, MAP_PAGE_PREVIEW_IMAGE);
 });
