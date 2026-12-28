@@ -45,7 +45,7 @@ export default function AmirMapPage({
         metaDescription={MAP_PAGE_DESCRIPTION}
         metaKeywords={MAP_PAGE_KEYWORDS}
         image={{
-          src: `${frontendUrl}/images/map/map-preview-v1.jpg`,
+          src: `${frontendUrl}/images/map/map-preview-v2.jpg`,
         }}
       />
       <h1 className="amir-map__title">{MAP_PAGE_TITLE}</h1>
