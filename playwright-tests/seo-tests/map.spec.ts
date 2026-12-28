@@ -17,7 +17,7 @@ const MAP_PAGE_KEYWORDS = [
   `доступная среда в Челябинском зоопарке`,
 ].join(`, `);
 
-const MAP_PAGE_PREVIEW_IMAGE = `${process.env.FRONTEND_URL}/images/map/map-preview.png`;
+const MAP_PAGE_PREVIEW_IMAGE = `${process.env.FRONTEND_URL}/images/map/map-preview-v2.jpg`;
 
 test(`MapPageSeoTest`, async ({
   page,
