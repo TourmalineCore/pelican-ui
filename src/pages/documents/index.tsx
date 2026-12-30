@@ -139,7 +139,7 @@ async function getDocumentsCategories({
           categoryDocumentId: documentsCategoriesItem.documentId!,
           ...((documentsCategoriesItem?.hasTabs) && {
             yearLessThanOrEqual: currentYear + 1,
-            yearGreaterThanOrEqual: 2022,
+            yearGreaterThanOrEqual: 2021,
           }),
           pageSize: 1,
           previewMode: isPreview ? `draft` : `published`,

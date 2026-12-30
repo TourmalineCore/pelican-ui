@@ -39,7 +39,7 @@ describe(`getAvailableYearsForCategory`, () => {
   test(`
     GIVEN currentYear = 2025 and other props
     WHEN getAvailableYearsForCategory is called with then
-    SHOULD return years from 2022 through the next year
+    SHOULD return years from 2021 through the next year
     `, async () => {
     const result = await getAvailableYearsForCategory({
       category: MOCK_CATEGORY,
