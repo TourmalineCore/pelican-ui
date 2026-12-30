@@ -1,4 +1,3 @@
-import { setTimeout as delay } from "node:timers/promises";
 import { AppRoute, Breakpoint } from "@/src/common/enum";
 import {
   CustomTestFixtures,
@@ -32,9 +31,14 @@ async function hidesLoaderAfterMapNavigation() {
 
     await goto(AppRoute.DOCUMENTS);
 
-    // Simulate a slow connection to trigger the page loader
+    const loader = page.getByTestId(`loader`);
+    let resumeMapRequest!: () => void;
+    const loaderShown = new Promise<void>((resolve) => {
+      resumeMapRequest = resolve;
+    });
+
     await page.route(`**/_next/data/**/map.json*`, async (route) => {
-      await delay(700);
+      await loaderShown;
       await route.continue();
     });
 
@@ -45,10 +49,15 @@ async function hidesLoaderAfterMapNavigation() {
       })
       .click();
 
+    await expect(loader)
+      .toBeAttached();
+
+    resumeMapRequest();
+
     await expect(page.getByTestId(`amir-map-canvas`))
       .toBeVisible();
 
-    await expect(page.getByTestId(`loader`))
+    await expect(loader)
       .not
       .toBeAttached();
   });
