@@ -138,8 +138,8 @@ async function getDocumentsCategories({
         const documentsResponse: DocumentListResponse = await apiFetch(`/documents?${qs.stringify(getDocumentsQueryParams({
           categoryDocumentId: documentsCategoriesItem.documentId!,
           ...((documentsCategoriesItem?.hasTabs) && {
-            yearLessThanOrEqual: currentYear,
-            yearGreaterThanOrEqual: currentYear - 2,
+            yearLessThanOrEqual: currentYear + 1,
+            yearGreaterThanOrEqual: 2022,
           }),
           pageSize: 1,
           previewMode: isPreview ? `draft` : `published`,

@@ -61,9 +61,12 @@ export async function getAvailableYearsForCategory({
   currentYear: number;
   isPreview: boolean;
 }) {
+  const minYear = 2022;
+  const maxYear = currentYear + 1;
+
   const years = Array.from({
-    length: 5,
-  }, (_, i) => currentYear - i);
+    length: maxYear - minYear + 1,
+  }, (_, i) => maxYear - i);
 
   const results = await Promise.all(
     years
