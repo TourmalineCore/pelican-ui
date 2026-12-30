@@ -18,11 +18,9 @@ export function RouteChangeLoader() {
       }
     };
 
-    const handleComplete = (url: string) => {
-      if (url === route.asPath) {
-        clearTimeout(timeoutId);
-        setIsLoading(false);
-      }
+    const handleComplete = () => {
+      clearTimeout(timeoutId);
+      setIsLoading(false);
     };
 
     route.events.on(`routeChangeStart`, handleStart);
